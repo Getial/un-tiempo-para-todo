@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Estrella">
+  <defs>
+    <!-- degradado clay: dorado claro arriba, más hondo abajo -->
+    <linearGradient id="oro" x1="256" y1="60" x2="256" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f0be5a"/>
+      <stop offset="0.55" stop-color="#e2a93b"/>
+      <stop offset="1" stop-color="#d4972c"/>
+    </linearGradient>
+    <!-- sombra suave clay (se desvanece sola en tamaños chicos) -->
+    <filter id="clay" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#8a6a2e" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- fondo marfil redondeado (tarjeta clay) -->
+  <rect x="0" y="0" width="512" height="512" rx="128" fill="#f8f3eb"/>
+
+  <!-- estrella regordeta: se rellena y se traza con el mismo color y unión
+       redonda, así las puntas y los valles quedan inflados (efecto plastilina) -->
+  <path
+    d="M256 86 L301.8 192.9 L417.7 203.5 L330.2 280.1 L355.9 393.5 L256 334 L156.1 393.5 L181.8 280.1 L94.3 203.5 L210.2 192.9 Z"
+    fill="url(#oro)"
+    stroke="url(#oro)"
+    stroke-width="52"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+    filter="url(#clay)"
+  />
+</svg>

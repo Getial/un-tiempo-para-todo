@@ -1,0 +1,14 @@
+{
+  "name": "Un tiempo para todo",
+  "short_name": "Un tiempo",
+  "description": "Un detalle que se abre de a poco.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e7e3f1",
+  "theme_color": "#e7e3f1",
+  "icons": [
+    { "src": "./favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

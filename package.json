@@ -1,0 +1,21 @@
+{
+  "name": "un-tiempo-para-todo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Detalle 30 tubitos — una caja de chocolate que se abre de a poco.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.35.3",
+    "vite": "^6.0.7"
+  }
+}
