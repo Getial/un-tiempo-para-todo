@@ -10,6 +10,7 @@ import EntradaCodigo from './components/EntradaCodigo.jsx'
 import Sobre from './components/Sobre.jsx'
 import Rompecabezas from './components/Rompecabezas.jsx'
 import Final from './components/Final.jsx'
+import Cumpleanos from './components/Cumpleanos.jsx'
 
 const TOTAL = casillas.length
 const TOTAL_ESTRELLAS = casillas.filter((c) => c.type === 'star').length
@@ -39,6 +40,11 @@ export default function App() {
 
   function abrirCasilla(casilla, esNueva) {
     if (esNueva) setRecienId(casilla.id)
+    // El tubito de cumpleaños abre su propia pantalla animada, no el modal.
+    if (casilla.type === 'birthday') {
+      setVista('cumpleanos')
+      return
+    }
     setCasillaAbierta(casilla)
   }
 
@@ -150,6 +156,8 @@ export default function App() {
           onVolver={() => setVista('tablero')}
         />
       )}
+
+      {vista === 'cumpleanos' && <Cumpleanos onVolver={() => setVista('tablero')} />}
 
       {casillaAbierta && (
         <Sobre casilla={casillaAbierta} onCerrar={() => setCasillaAbierta(null)} />

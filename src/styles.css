@@ -619,13 +619,133 @@ button {
   align-items: center;
 }
 
-/* Respetar reduce-motion: sin rebote, solo aparecer */
+/* --- Cápsula de cumpleaños: árbol de corazones --- */
+.cumple {
+  position: relative;
+  padding-top: 8px;
+}
+.cumple-volver {
+  margin-bottom: 6px;
+}
+
+/* escena de proporción fija: así los % de posición calzan en cualquier pantalla.
+   La altura se fija con padding-bottom (ratio 460/440) — funciona en TODOS los
+   navegadores, también los de celular donde aspect-ratio a veces da altura 0. */
+.escena {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.escena::before {
+  content: "";
+  display: block;
+  padding-bottom: 104.5%;
+}
+/* los corazones (semilla, hojas, pétalos) son SVG en línea; el <span> los coloca */
+.escena span svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* suelo */
+.suelo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #2a2018;
+  opacity: 0.85;
+}
+
+/* NOTA: la animación de esta pantalla la mueve JavaScript (requestAnimationFrame,
+   en Cumpleanos.jsx), no CSS. Así se reproduce aunque el sistema tenga las
+   animaciones desactivadas. Aquí solo van posición y estado inicial. */
+
+/* semilla que cae al inicio */
+.semilla {
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  width: 16px;
+  height: 16px;
+  transform: translateX(-50%);
+}
+
+/* tronco (empieza colapsado; JS lo hace crecer) */
+.tronco {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 60%;
+  height: 60%;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: bottom center;
+}
+
+/* copa: cubre toda la escena; cada hoja se posiciona en % */
+.copa {
+  position: absolute;
+  inset: 0;
+}
+.hoja {
+  position: absolute;
+}
+
+/* pétalos que caen en bucle */
+.petalos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.petalo {
+  position: absolute;
+  opacity: 0;
+}
+
+/* mensaje + cuenta regresiva */
+.mensaje-cumple {
+  margin-top: 6px;
+}
+.cumple-saludo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: #c1264a;
+  margin-bottom: 0.6em;
+}
+.cumple-texto {
+  font-size: 1.08rem;
+  white-space: pre-line;
+  color: var(--ink);
+}
+.cumple-cuenta { margin-top: 18px; }
+.cumple-cuenta .suave { margin-bottom: 0.3em; }
+.reloj {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+  margin: 0;
+}
+.reloj b {
+  font-weight: 700;
+  color: #c1264a;
+  font-variant-numeric: tabular-nums;
+}
+.cumple-hoy { margin-top: 18px; }
+.cumple-hoy h2 { color: #c1264a; }
+
+/* Respetar reduce-motion en el resto de la app (la cápsula de cumpleaños se
+   mueve con JS a propósito, para que la animación-regalo se vea siempre). */
 @media (prefers-reduced-motion: reduce) {
   .casilla.recien,
   .sobre {
     animation: fundido 0.2s ease both;
   }
-  * {
+  *:not(.escena):not(.escena *):not(.mensaje-cumple):not(.mensaje-cumple *) {
     transition-duration: 0.01ms !important;
   }
 }

@@ -2,6 +2,14 @@
 
 Documento de trabajo para construir la web en VS Code.
 
+> **Estado (actualizado):** la web ya está construida en **Vite + React** con el
+> sistema de diseño claymorfista de la sección 9. Los 30 códigos, el
+> rompecabezas CONTIGO, las dos cápsulas de tiempo y el favicon funcionan. El
+> contenido de las 30 casillas (versículos con cita, retos, nota, recuerdo) está
+> escrito. Queda pendiente solo: la **carta final**, el **número de WhatsApp** y
+> la **URL de la segunda web** (ver sección 4). Repo en git (rama `master`),
+> listo para desplegar en Vercel.
+
 ---
 
 ## 1. Qué es
@@ -90,13 +98,22 @@ espacios y guiones que ella pueda escribir por accidente.
 
 ## 4. Pendiente por definir (contenido)
 
-- [ ] Elegir los **8 versículos** de la lista de 20 y redactarlos en la versión
-      preferida (RVR1960 / NVI / NTV).
-- [ ] Elegir los **11 retos** de la lista de 20.
-- [ ] Redactar la **carta final**.
-- [ ] Definir las opciones del **menú de plan** (café, picnic, libro, vestido,
-      salida, sorpresa…).
-- [ ] Contenido de la **segunda web** (cumpleaños) — hay tiempo hasta septiembre.
+Ya hecho:
+
+- [x] Los **8 versículos** elegidos y escritos, cada uno con su **cita bíblica**
+      (campo `cita`, se muestra bajo el texto en el sobre).
+- [x] Los **11 retos** escritos.
+- [x] La **nota** y el **recuerdo** escritos.
+- [x] Definidas las opciones del **menú de plan** (6, ver sección 7).
+
+Falta (nada urgente: se activa en sus fechas, se puede redesplegar antes):
+
+- [ ] Redactar la **carta final** → `src/data/final.js` (`CARTA`). Se ve el 15 dic.
+- [ ] Poner el **número de WhatsApp** → `src/data/final.js` (`MI_WHATSAPP`). Se
+      usa el 15 dic para recibir su elección del plan.
+- [ ] **URL de la segunda web** (cumpleaños) → `src/data/casillas.js`
+      (`URL_CUMPLEANOS`). Se usa el 16 sep; el placeholder no da error mientras
+      tanto. Hay tiempo hasta septiembre.
 
 ---
 
@@ -127,7 +144,8 @@ Campo + botón. Estados:
 
 - Código válido y nuevo → abre la casilla y muestra su contenido.
 - Código válido ya usado → "Esa casilla ya está abierta" + la vuelve a mostrar.
-- Código inválido → "Ese código no existe. Revisa las letras y números."
+- Código inválido → "Ese código no existe. Revisa las letras y números." (en
+  tono `--alert`, y el campo **se limpia solo**; el error no regaña).
 
 ### 5.4 Rompecabezas
 
@@ -141,9 +159,12 @@ escribir la palabra.
 ### 5.5 Final (desbloqueada desde el 15 de diciembre)
 
 - La carta.
-- El menú: ella elige el próximo plan. Al elegir, se guarda su elección y se
-  muestra una confirmación.
-- **Importante:** la elección debe llegarme a mí. Ver sección 7.
+- El menú: ella elige el próximo plan. Al elegir, se guarda su elección, se
+  muestra una confirmación y aparece un botón que abre **WhatsApp con el mensaje
+  listo** hacia mi número (opción 1 de la sección 7). Ella lo envía cuando
+  quiera.
+- Las 6 opciones del menú (ver sección 7). Se quitó "Sorpréndeme" a propósito:
+  la idea es que **ella** elija su premio, no que la decisión vuelva a mí.
 
 ---
 
@@ -158,15 +179,20 @@ Estructura sugerida de cada casilla:
   type: "verse" | "star" | "challenge" | "note" | "memory" | "birthday" | "final",
   title: "",
   body: "",
+  cita: "PROVERBIOS 3:5",           // solo type === "verse" (referencia bíblica)
   star: { order: 1, letter: "C" }   // solo type === "star"
 }
 ```
 
-- **Progreso:** `localStorage` en el navegador de ella. Guardar los ids abiertos
-  y la palabra si ya la resolvió.
+- **Progreso:** `localStorage` en el navegador de ella. Guarda los ids abiertos,
+  si ya resolvió la palabra y su elección del plan.
 - **Fechas:** comparar contra la fecha local del dispositivo. Es fácil de
   saltar cambiando la hora del celular, y eso está bien: no queremos una
   cerradura, queremos un ritual.
+- **Modo prueba:** añadir `?fecha=AAAA-MM-DD` a la URL hace que la web se comporte
+  como si hoy fuera ese día (para probar las dos cápsulas sin tocar el reloj).
+  Se muestra una cintita 🧪 con la fecha simulada y un enlace para salir.
+  Ejemplos: `?fecha=2026-09-16` (cumpleaños), `?fecha=2026-12-15` (final).
 - **Los códigos van en el cliente.** Cualquiera que abra el código fuente puede
   verlos. Tampoco importa: ella no va a hacer eso, y la gracia es abrir el
   chocolate.
@@ -178,40 +204,66 @@ Estructura sugerida de cada casilla:
 `localStorage` guarda la elección solo en el dispositivo de ella; yo nunca la
 vería. Opciones, de menos a más trabajo:
 
-1. **La más simple:** al elegir, se genera un mensaje listo para copiar o un
-   enlace de WhatsApp hacia mi número. Ella lo manda cuando quiera. Cero
-   backend.
+1. **La más simple (IMPLEMENTADA):** al elegir, se genera un enlace de WhatsApp
+   hacia mi número con el mensaje listo. Ella lo manda cuando quiera. Cero
+   backend. Falta poner `MI_WHATSAPP` en `src/data/final.js`.
 2. **Formulario externo** (Formspree, Google Forms embebido): su elección me
    llega por correo. Un poquito más de trabajo, cero servidor propio.
 3. **Supabase:** tabla `elecciones` con la opción y la fecha. Es la opción más
    fiel a mi stack, pero es la única que exige configurar algo.
 
-> Recomendación: la 1 o la 2. Este detalle no necesita base de datos.
+> Se eligió la **opción 1**. Este detalle no necesita base de datos.
+
+**Menú de plan (6 opciones, en `src/data/final.js`):**
+
+- 🧺 Un picnic
+- 🍽️ Cena en el restaurante que tú elijas
+- 🎶 Un concierto o música en vivo
+- 👗 Un vestido
+- 🌸 El perfume que te guste
+- 🪴 Una orquídea
 
 ---
 
 ## 8. Stack y despliegue
 
-Recomendado: **Vite + React** (ya lo manejo) o incluso un solo archivo HTML si
-quiero que sea lo más simple posible. Sin backend.
+Elegido: **Vite + React**, sin backend. Estructura real del proyecto:
 
 ```
+index.html                 ← fuentes (Fredoka/Nunito/DM Mono) + favicon
+vite.config.js             ← base './', server host para probar en el celular
+public/
+  favicon.svg              ← estrella clay (pestaña, nítida a cualquier tamaño)
+  favicon-16/32.png        ← respaldo pequeño (rasterizado del SVG)
+  apple-touch-icon.png     ← 180px (iPhone)
+  icon-512.png             ← 512px (PWA)
+  site.webmanifest
 src/
-  data/casillas.js      ← los 30 códigos y sus contenidos
+  main.jsx
+  App.jsx                  ← orquesta vistas, entrada de código, progreso
+  styles.css               ← todo el sistema claymorfista (tokens sección 9)
+  data/casillas.js         ← los 30 códigos y sus contenidos (+ índice por código)
+  data/final.js            ← carta, menú de plan y MI_WHATSAPP
+  components/Bienvenida.jsx
   components/Tablero.jsx
-  components/Casilla.jsx
+  components/Casilla.jsx    ← 4 estados + ícono llama (versículo, SVG)
   components/EntradaCodigo.jsx
+  components/Sobre.jsx      ← el modal que se "abre" (versículo, reto, etc.)
   components/Rompecabezas.jsx
   components/Final.jsx
-  lib/progreso.js       ← localStorage
-  lib/fechas.js         ← lógica del 16 sep y el 15 dic
+  lib/codigos.js           ← normaliza código y palabra (mayúsculas, sin tildes)
+  lib/progreso.js          ← localStorage
+  lib/fechas.js            ← lógica del 16 sep y el 15 dic + modo prueba ?fecha=
 ```
 
-**Despliegue:** Netlify, Vercel o GitHub Pages. Gratis. Dominio corto y fácil de
-escribir en el celular, porque va a teclear el enlace muchas veces.
+**Despliegue:** se hará en **Vercel** (gratis). El repo está en git (rama
+`master`); al conectar el repo, Vercel redespliega solo en cada `git push`.
+Build `npm run build`, output `dist/`. Elegir un subdominio corto y fácil de
+teclear en el celular, porque va a escribir el enlace muchas veces. Netlify o
+GitHub Pages también servirían igual (`base: './'` deja las rutas relativas).
 
 **Segunda web (cumpleaños):** proyecto aparte, con su propia URL. La del slot 13
-solo redirige allá.
+solo redirige allá (`URL_CUMPLEANOS`).
 
 ---
 
@@ -315,6 +367,11 @@ Estados de la casilla:
 | Estrella abierta                 | `--surface`      | `--clay-up` + borde dorado suave | La letra, grande, en `--star`   |
 | Bloqueada por fecha (13 y final) | `--surface-sunk` | `--clay-down`                    | Candadito discreto              |
 
+**Íconos por tipo** (en la casilla abierta): versículo → **llama** (SVG dibujado
+a mano, no la cruz; hereda el color con `currentColor`), reto → ✎, nota → ✉,
+recuerdo → ❦, cumpleaños → 🎂, cierre → ❋. La estrella no lleva ícono: muestra su
+**letra**. El versículo, además, muestra su **cita** bajo el texto en el sobre.
+
 ### 9.4 Movimiento
 
 Un solo momento merece animación: **cuando una casilla se abre**. Pasa de
@@ -340,16 +397,27 @@ Respetar `prefers-reduced-motion: reduce` → sin rebote, solo fade.
 - **Foco visible.** Anillo de foco en `--clay`, grueso y redondeado. Se navega
   con teclado sin adivinar.
 
+### 9.6 Favicon
+
+Una **estrella clay dorada** (`--star`) sobre cuadrado marfil redondeado —
+coherente con la regla de que el dorado es solo para las estrellas. La estrella
+llena el tile (se reconoce a 16px). Va como `favicon.svg` (nítido a cualquier
+tamaño) con respaldos PNG (16/32), `apple-touch-icon` (180) e `icon-512` para
+"añadir a inicio". Todo en `public/`, cableado en `index.html`.
+
 ---
 
 ## 10. Checklist antes de enviar la caja
 
 - [ ] Los 30 papelitos tienen los 30 códigos, sin repetir ni faltar.
-- [ ] La web está en línea y funcionando (probar los 30 códigos uno por uno).
-- [ ] El código del slot 13 redirige bien (aunque la segunda web esté vacía por
-      ahora, que al menos no dé error).
-- [ ] Probar la pantalla final adelantando la fecha del computador al 16 de
-      diciembre, y devolverla.
+- [ ] La web está en línea en Vercel y funcionando (probar los 30 códigos uno por
+      uno).
+- [ ] Poner la carta (`CARTA`), el WhatsApp (`MI_WHATSAPP`) y la URL de la segunda
+      web (`URL_CUMPLEANOS`) antes de sus fechas, y redesplegar (`git push`).
+- [ ] Probar la **cápsula de cumpleaños** con `?fecha=2026-09-16`: el slot 13
+      muestra el botón que redirige (y sin ese parámetro, se ve con candado).
+- [ ] Probar la **pantalla final** con `?fecha=2026-12-15` tras armar CONTIGO
+      (usar `?fecha=` es más fácil que cambiar el reloj del equipo).
 - [ ] El enlace de la web va escrito en la tapa de la caja o en un papelito
       aparte, no dentro de un tubito.
 - [ ] Caja rígida, tubitos apretados con papel o burbuja (el chocolate blanco se

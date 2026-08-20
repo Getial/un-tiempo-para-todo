@@ -1,14 +1,12 @@
 import { useEffect } from 'react'
-import { cumpleDisponible } from '../lib/fechas.js'
-import { URL_CUMPLEANOS } from '../data/casillas.js'
 
+// El cumpleaños (birthday) tiene su propia pantalla animada; nunca llega aquí.
 const ETIQUETA = {
   verse: 'Versículo',
   star: 'Una pieza',
   challenge: 'Un reto para ti',
   note: 'Una nota',
   memory: 'Un recuerdo',
-  birthday: 'Cápsula de cumpleaños',
   final: 'Cierre',
 }
 
@@ -25,8 +23,6 @@ export default function Sobre({ casilla, onCerrar }) {
   }, [onCerrar])
 
   if (!casilla) return null
-
-  const esCumpleAbierto = casilla.type === 'birthday' && cumpleDisponible()
 
   return (
     <div className="velo" onClick={onCerrar}>
@@ -46,16 +42,6 @@ export default function Sobre({ casilla, onCerrar }) {
         <p className="cuerpo">{casilla.body}</p>
 
         {casilla.cita && <p className="cita">— {casilla.cita}</p>}
-
-        {esCumpleAbierto && (
-          <a
-            className="boton principal ancho"
-            href={URL_CUMPLEANOS}
-            style={{ marginTop: 12, textDecoration: 'none' }}
-          >
-            Abrir tu cápsula 🎂
-          </a>
-        )}
       </div>
     </div>
   )
