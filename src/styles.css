@@ -722,8 +722,12 @@ button {
   white-space: pre-line;
   color: var(--ink);
 }
-.cumple-cuenta { margin-top: 18px; }
-.cumple-cuenta .suave { margin-bottom: 0.3em; }
+.cumple-cuenta {
+  margin-top: 18px;
+}
+.cumple-cuenta .suave {
+  margin-bottom: 0.3em;
+}
 .reloj {
   font-family: var(--font-display);
   font-size: 1.15rem;
@@ -735,8 +739,12 @@ button {
   color: #c1264a;
   font-variant-numeric: tabular-nums;
 }
-.cumple-hoy { margin-top: 18px; }
-.cumple-hoy h2 { color: #c1264a; }
+.cumple-hoy {
+  margin-top: 18px;
+}
+.cumple-hoy h2 {
+  color: #c1264a;
+}
 
 /* Respetar reduce-motion en el resto de la app (la cápsula de cumpleaños se
    mueve con JS a propósito, para que la animación-regalo se vea siempre). */
@@ -748,4 +756,163 @@ button {
   *:not(.escena):not(.escena *):not(.mensaje-cumple):not(.mensaje-cumple *) {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* --- Segunda web (cumpleaños) --- */
+.sw {
+  position: relative;
+  overflow-x: clip;
+}
+.sw-hero {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.sw-titulo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  color: var(--acento, #c1264a);
+  margin: 6px 0 4px;
+}
+.sw-escena {
+  max-width: 420px;
+}
+.sw-carta {
+  margin-top: 8px;
+  /* Explora: script/caligráfica formal, de trazo fino y un solo grosor. Para
+     que se lea en un párrafo largo: texto MUY oscuro (más contraste que el
+     --ink normal), tamaño grande e interlineado amplio. */
+  font-family: "Explora", "Segoe Script", cursive;
+  font-size: 1.6rem;
+  line-height: 1.7;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sw-razones {
+  margin: 34px 0;
+}
+.sw-lista {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sw-lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  font-size: 1.08rem;
+  box-shadow: var(--clay-up);
+}
+.sw-num {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--clay);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sw-cierre-razones {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--acento, #c1264a);
+  margin-top: 18px;
+}
+.sw-media {
+  margin: 40px 0 10px;
+}
+.sw-video {
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--r-lg);
+  box-shadow: var(--clay-up);
+  background: #000;
+}
+
+/* pantalla previa (antes del 16 sep) */
+.sw-cerrado {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sw-corazon-solo {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 12px;
+}
+.sw-corazon-solo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* lluvia de confeti (corazones) — cubre la pantalla, detrás del contenido */
+.sw-lluvia {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.sw-lluvia .gota {
+  position: absolute;
+  top: 0;
+}
+.sw-lluvia .gota svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* el contenido va por encima del confeti */
+.sw > *:not(.sw-lluvia) {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Paleta de la segunda web (verde oliva / salvia / crema / taupe) ---
+   Se aplica SOLO en cumple.html (body.tema-cumple). Redefine los tokens clay,
+   así toda la página se retematiza sin tocar la primera web. */
+body.tema-cumple {
+  --bg: #e6ddcd; /* crema-taupe, un poco más profundo que las tarjetas */
+  --surface: #f2ede3; /* crema — tarjetas */
+  --surface-sunk: #d8ccb8; /* taupe suave — hundido */
+  --ink: #3b3f2a; /* verde oliva muy oscuro — texto */
+  --ink-soft: #6b7350; /* oliva apagado — texto suave */
+  --clay: #5e6f2d; /* oliva — botón principal / acentos */
+  --acento: #5e6f2d; /* títulos y detalles de la 2ª web */
+
+  /* sombras clay en tono cálido-oliva */
+  --clay-up:
+    10px 10px 24px rgba(59, 63, 42, 0.16),
+    -6px -6px 18px rgba(255, 255, 255, 0.85),
+    inset -5px -5px 12px rgba(59, 63, 42, 0.06),
+    inset 5px 5px 12px rgba(255, 255, 255, 0.9);
+  --clay-down:
+    inset 7px 7px 14px rgba(59, 63, 42, 0.14),
+    inset -7px -7px 14px rgba(255, 255, 255, 0.8);
+  --clay-press:
+    inset 4px 4px 10px rgba(59, 63, 42, 0.18),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.65);
+}
+/* botón principal (oliva) con sombra a juego, no rosada */
+body.tema-cumple .boton.principal {
+  box-shadow:
+    10px 10px 24px rgba(59, 63, 42, 0.3),
+    -6px -6px 18px rgba(255, 255, 255, 0.5),
+    inset -5px -5px 12px rgba(40, 44, 26, 0.3),
+    inset 5px 5px 12px rgba(255, 255, 255, 0.28);
 }

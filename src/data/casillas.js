@@ -15,7 +15,9 @@ export const PALABRA_SECRETA = "CONTIGO";
 
 // Redirección del tubito de cumpleaños (slot 13). Cuando la segunda web exista,
 // pon aquí su URL. Antes del 16 de septiembre ni siquiera se usa.
-export const URL_CUMPLEANOS = "https://ejemplo.com/cumple"; // TODO: URL de la segunda web
+// Segunda web (cumpleaños): es otra página del mismo deploy (cumple.html).
+// El tubito 13 redirige aquí desde el 16 de septiembre.
+export const URL_CUMPLEANOS = "cumple.html";
 
 export const casillas = [
   {
