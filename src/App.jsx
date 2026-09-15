@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { casillas, indicePorCodigo } from './data/casillas.js'
 import { normalizarCodigo } from './lib/codigos.js'
 import { finalDisponible, enModoPrueba, hoy } from './lib/fechas.js'
@@ -22,6 +22,12 @@ export default function App() {
   )
   const [casillaAbierta, setCasillaAbierta] = useState(null)
   const [recienId, setRecienId] = useState(null)
+
+  // Al cambiar de pantalla, volver arriba (si no, una vista nueva puede empezar
+  // a media página por el scroll de la anterior).
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [vista])
 
   const abiertos = useMemo(() => new Set(estado.abiertos), [estado.abiertos])
   const estrellasHalladas = useMemo(

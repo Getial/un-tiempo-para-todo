@@ -128,36 +128,49 @@ export default function Cumpleanos({ onVolver }) {
     const inicio = performance.now();
     let raf;
     const DUR = 0.5; // duración del brote de cada corazón
+    const FIN = 6.3; // cuándo terminan todas las animaciones "una sola vez"
 
     function frame(now) {
       const t = (now - inicio) / 1000;
 
-      // semilla: cae 0→1s y se desvanece
-      if (semilla) {
-        if (t < 1.05) {
-          const p = clamp(t / 0.9, 0, 1);
-          const y = (1 - easeOut(p)) * -window.innerHeight * 0.4;
-          semilla.style.opacity = String(t < 0.15 ? t / 0.15 : t > 0.85 ? Math.max(0, 1 - (t - 0.85) / 0.2) : 1);
-          semilla.style.transform = `translate(-50%, ${y.toFixed(1)}px) scale(${(0.6 + 0.4 * p).toFixed(2)})`;
-        } else {
-          semilla.style.opacity = "0";
+      // Animaciones que ocurren una sola vez (semilla, tronco, brote de hojas,
+      // mensaje). Al terminar dejamos de reescribirlas cada frame: quedan
+      // congeladas en su estado final y solo siguen los pétalos.
+      if (t < FIN) {
+        // semilla: cae 0→1s y se desvanece
+        if (semilla) {
+          if (t < 1.05) {
+            const p = clamp(t / 0.9, 0, 1);
+            const y = (1 - easeOut(p)) * -window.innerHeight * 0.4;
+            semilla.style.opacity = String(t < 0.15 ? t / 0.15 : t > 0.85 ? Math.max(0, 1 - (t - 0.85) / 0.2) : 1);
+            semilla.style.transform = `translate(-50%, ${y.toFixed(1)}px) scale(${(0.6 + 0.4 * p).toFixed(2)})`;
+          } else {
+            semilla.style.opacity = "0";
+          }
         }
-      }
 
-      // tronco: crece 0.9→2.0s
-      if (tronco) {
-        const p = clamp((t - 0.9) / 1.1, 0, 1);
-        tronco.style.transform = `translateX(-50%) scaleY(${easeOut(p).toFixed(3)})`;
-        tronco.style.opacity = String(clamp(0.5 + p * 2, 0, 1));
-      }
+        // tronco: crece 0.9→2.0s
+        if (tronco) {
+          const p = clamp((t - 0.9) / 1.1, 0, 1);
+          tronco.style.transform = `translateX(-50%) scaleY(${easeOut(p).toFixed(3)})`;
+          tronco.style.opacity = String(clamp(0.5 + p * 2, 0, 1));
+        }
 
-      // corazones: brotan según su retardo
-      for (const el of hojas) {
-        const d = parseFloat(el.dataset.d);
-        const p = clamp((t - d) / DUR, 0, 1);
-        const s = p <= 0 ? 0 : easeOutBack(p);
-        el.style.transform = `translate(-50%, -50%) scale(${s.toFixed(3)})`;
-        el.style.opacity = String(clamp(p * 1.8, 0, 1));
+        // corazones: brotan según su retardo
+        for (const el of hojas) {
+          const d = parseFloat(el.dataset.d);
+          const p = clamp((t - d) / DUR, 0, 1);
+          const s = p <= 0 ? 0 : easeOutBack(p);
+          el.style.transform = `translate(-50%, -50%) scale(${s.toFixed(3)})`;
+          el.style.opacity = String(clamp(p * 1.8, 0, 1));
+        }
+
+        // mensaje: aparece 5.0→6.0s
+        if (msg) {
+          const p = clamp((t - 5.0) / 1.0, 0, 1);
+          msg.style.opacity = String(p);
+          msg.style.transform = `translateY(${((1 - easeOut(p)) * 12).toFixed(1)}px)`;
+        }
       }
 
       // pétalos: caen en bucle
@@ -175,13 +188,6 @@ export default function Cumpleanos({ onVolver }) {
         const op = lp < 0.12 ? (lp / 0.12) * 0.9 : 0.9 * (1 - (lp - 0.12) / 0.88);
         el.style.transform = `translate(${(dx * lp).toFixed(1)}px, ${(dy * lp).toFixed(1)}px) rotate(${(300 * lp).toFixed(0)}deg)`;
         el.style.opacity = String(Math.max(0, op));
-      }
-
-      // mensaje: aparece 5.0→6.0s
-      if (msg) {
-        const p = clamp((t - 5.0) / 1.0, 0, 1);
-        msg.style.opacity = String(p);
-        msg.style.transform = `translateY(${((1 - easeOut(p)) * 12).toFixed(1)}px)`;
       }
 
       raf = requestAnimationFrame(frame);

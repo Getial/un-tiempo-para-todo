@@ -20,11 +20,16 @@ Felipe 🤍`;
 // "X razones por las que te amo". Pon tantas como quieras —idealmente tantas
 // como años cumple—. Se revelan de a una, tocando un botón.
 export const RAZONES = [
-  "TODO: razón 1",
-  "TODO: razón 2",
-  "TODO: razón 3",
-  "TODO: razón 4",
-  "TODO: razón 5",
+  "Porqué eres inteligente",
+  "Porqué eres trabajadora",
+  "Porqué eres resiliente",
+  "Porqué eres amable",
+  "Porqué eres valiente",
+  "Porqué eres amorosa",
+  "Porqué eres carismatica",
+  "Porqué eres responsable",
+  "Porqué eres hermosa",
+  "Porqué eres alguien que se preocupa por su familia",
   // …agrega las que quieras
 ];
 
@@ -32,7 +37,7 @@ export const RAZONES = [
 //   tipo: 'audio' (mp3/m4a/wav) o 'video' (mp4).
 // El placeholder es un audio en silencio para que el reproductor ya funcione.
 export const MEDIA_CUMPLE = {
-  tipo: "audio", // 'audio' | 'video'
-  archivo: "cumple-audio.wav", // TODO: reemplazar por tu grabación en public/
-  etiqueta: "Tócame — soy yo", // texto del botón (para audio)
+  tipo: "video", // 'audio' | 'video'
+  archivo: "video-cumple.mp4", // TODO: reemplazar por tu grabación en public/
+  etiqueta: "Un recuerdo nuestro", // texto del botón (para audio)
 };

@@ -80,7 +80,7 @@ function Cerrado() {
       </div>
       <h1>Casi…</h1>
       <p className="suave">
-        Esto se abre el día de tu cumpleaños. Vuelve el 16 de septiembre. 💜
+        Esto se abre el día de tu cumpleaños. Vuelve el 16 de septiembre. 🤍
       </p>
     </div>
   );
@@ -102,6 +102,14 @@ export default function SegundaWeb() {
     const gotas = Array.from(cont.querySelectorAll(".gota"));
     const inicio = performance.now();
     let raf;
+    // Alto de caída, calculado una sola vez (y al redimensionar), no cada frame:
+    // leer offsetHeight dentro del bucle forzaría un reflujo por cada gota.
+    let alto = cont.offsetHeight + 60;
+    const onResize = () => {
+      alto = cont.offsetHeight + 60;
+    };
+    window.addEventListener("resize", onResize);
+
     function frame(now) {
       const t = (now - inicio) / 1000;
       for (const el of gotas) {
@@ -114,7 +122,7 @@ export default function SegundaWeb() {
           continue;
         }
         const lp = raw - Math.floor(raw);
-        const y = lp * (cont.offsetHeight + 60) - 40;
+        const y = lp * alto - 40;
         const x = Math.sin(lp * Math.PI * 2) * drift;
         const op = lp < 0.1 ? lp / 0.1 : lp > 0.85 ? (1 - lp) / 0.15 : 1;
         el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(lp * 360).toFixed(0)}deg)`;
@@ -123,7 +131,10 @@ export default function SegundaWeb() {
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
   }, [disponible]);
 
   if (!disponible) return <Cerrado />;
@@ -213,18 +224,20 @@ export default function SegundaWeb() {
               className="boton principal"
               onClick={() => setReveladas((n) => n + 1)}
             >
-              {reveladas === 0 ? "Empezar 💜" : "Otra razón →"}
+              {reveladas === 0 ? "Empezar 🤍" : "Otra razón →"}
             </button>
           </div>
         ) : (
           reveladas > 0 && (
-            <p className="centro sw-cierre-razones">…y me faltarían más. 💜</p>
+            <p className="centro sw-cierre-razones">…y me faltarían más. 🤍</p>
           )
         )}
       </section>
 
       {/* --- Cierre con tu voz --- */}
       <MediaVoz />
+
+      <p className="sw-fecha">Septiembre 2026</p>
 
       {/* lluvia de confeti sobre todo (fija) */}
       <div className="sw-lluvia" ref={lluviaRef} aria-hidden="true">
@@ -250,6 +263,45 @@ export default function SegundaWeb() {
   );
 }
 
+// Video oculto tras un botón: no roba la atención al hacer scroll ni se descarga
+// hasta que ella lo pide. Al tocar, entra con una animación y arranca solo.
+function VideoRegalo({ url }) {
+  const [abierto, setAbierto] = useState(false);
+  const videoRef = useRef(null);
+
+  // El <video> está montado desde el inicio con preload="auto": va cargando en
+  // segundo plano mientras ella lee la carta. Se mantiene invisible (clase
+  // .sw-video-precarga) hasta que toca el botón; ahí ya está buffereado y arranca
+  // al instante. play() va en el mismo gesto del clic para que el autoplay pase.
+  function abrir() {
+    setAbierto(true);
+    const v = videoRef.current;
+    if (v) v.play().catch(() => {});
+  }
+
+  return (
+    <section className="sw-media centro">
+      <h2>Un último regalo</h2>
+      {!abierto && (
+        <>
+          <p className="suave">Tengo algo más para ti.</p>
+          <button className="boton principal" onClick={abrir}>
+            ▶ {MEDIA_CUMPLE.etiqueta}
+          </button>
+        </>
+      )}
+      <video
+        ref={videoRef}
+        className={`sw-video ${abierto ? "sw-video-reveal" : "sw-video-precarga"}`}
+        src={url}
+        controls
+        playsInline
+        preload="auto"
+      />
+    </section>
+  );
+}
+
 // Cierre: audio o video con tu voz.
 function MediaVoz() {
   const audioRef = useRef(null);
@@ -260,12 +312,7 @@ function MediaVoz() {
   if (!disp && MEDIA_CUMPLE.tipo === "audio") return null;
 
   if (MEDIA_CUMPLE.tipo === "video") {
-    return (
-      <section className="sw-media centro">
-        <h2>Un último regalo</h2>
-        <video className="sw-video" src={url} controls playsInline />
-      </section>
-    );
+    return <VideoRegalo url={url} />;
   }
 
   function alternar() {
