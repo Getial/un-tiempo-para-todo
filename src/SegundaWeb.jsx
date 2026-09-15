@@ -279,6 +279,14 @@ function VideoRegalo({ url }) {
     if (v) v.play().catch(() => {});
   }
 
+  // Al revelarse, deslizar la página para centrar el video (si no, aparece a
+  // medias y hay que buscarlo mientras ya se está reproduciendo).
+  useEffect(() => {
+    if (abierto && videoRef.current) {
+      videoRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [abierto]);
+
   return (
     <section className="sw-media centro">
       <h2>Un último regalo</h2>

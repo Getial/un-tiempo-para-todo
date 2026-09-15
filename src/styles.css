@@ -843,8 +843,12 @@ button {
   margin: 36px 0 8px;
 }
 .sw-video {
-  width: 100%;
-  max-width: 420px;
+  max-width: 100%;
+  width: auto;
+  /* que un video vertical quepa completo en pantalla, sin scroll */
+  max-height: 72vh;
+  display: block;
+  margin: 16px auto 0;
   border-radius: var(--r-lg);
   box-shadow: var(--clay-up);
   background: #000;
