@@ -203,11 +203,11 @@ export default function SegundaWeb() {
       {/* --- Razones --- */}
       <section className="sw-razones">
         <h2 className="centro">Razones por las que te quiero</h2>
-        <p className="suave centro">
+        {/* <p className="suave centro">
           {reveladas === 0
             ? "Toca para descubrirlas, de a una."
             : `${reveladas} de ${razonesReales}`}
-        </p>
+        </p> */}
 
         <ol className="sw-lista">
           {mostradas.map((r, i) => (
@@ -236,8 +236,6 @@ export default function SegundaWeb() {
 
       {/* --- Cierre con tu voz --- */}
       <MediaVoz />
-
-      <p className="sw-fecha">Septiembre 2026</p>
 
       {/* lluvia de confeti sobre todo (fija) */}
       <div className="sw-lluvia" ref={lluviaRef} aria-hidden="true">
