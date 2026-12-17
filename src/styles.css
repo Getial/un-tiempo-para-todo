@@ -484,23 +484,26 @@ button {
 }
 
 /* --- Rompecabezas --- */
+/* Las 7 letras de CONTIGO siempre en una sola fila: 7 columnas que se encogen
+   con la pantalla (hasta 50px de ancho, el tamaño original en pantallas
+   anchas). Alto y letra escalan con el ancho; no depende de aspect-ratio. */
 .piezas {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 50px));
   justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: clamp(4px, 2vw, 10px);
   margin: 28px 0;
 }
 .pieza {
-  width: 50px;
-  height: 62px;
+  width: 100%;
+  height: clamp(48px, 15vw, 62px);
   border-radius: var(--r-sm);
   background: var(--surface-sunk);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: clamp(1.2rem, 6vw, 1.6rem);
   font-weight: 700;
   color: var(--ink-soft);
   box-shadow: var(--clay-down);
