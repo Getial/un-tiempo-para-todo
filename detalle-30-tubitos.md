@@ -5,9 +5,9 @@ Documento de trabajo para construir la web en VS Code.
 > **Estado (actualizado):** la web ya está construida en **Vite + React** con el
 > sistema de diseño claymorfista de la sección 9. Los 30 códigos, el
 > rompecabezas CONTIGO, las dos cápsulas de tiempo, la segunda web (cumple.html)
-> y el favicon funcionan. El contenido de las 30 casillas, el número de WhatsApp
-> y la segunda web están completos. Queda pendiente solo la **carta final**
-> (ver sección 4). Repo en git (rama `master`), desplegado en Vercel.
+> y el favicon funcionan. Todo el contenido está completo: las 30 casillas, la
+> carta final, el número de WhatsApp y la segunda web (ver sección 4). Repo en
+> git (rama `master`), desplegado en Vercel.
 
 ---
 
@@ -107,10 +107,9 @@ Ya hecho:
 - [x] **Número de WhatsApp** → `src/data/final.js` (`MI_WHATSAPP`).
 - [x] **Segunda web** (cumpleaños) → `cumple.html`, en el mismo deploy
       (`URL_CUMPLEANOS` en `src/data/casillas.js`).
+- [x] **Carta final** → `src/data/final.js` (`CARTA`).
 
-Falta (**urgente**: la pantalla final ya está abierta desde el 15 dic):
-
-- [ ] Redactar la **carta final** → `src/data/final.js` (`CARTA`).
+No queda contenido pendiente.
 
 ---
 
@@ -421,7 +420,7 @@ tamaño) con respaldos PNG (16/32), `apple-touch-icon` (180) e `icon-512` para
       uno).
 - [x] Poner el WhatsApp (`MI_WHATSAPP`) y la URL de la segunda web
       (`URL_CUMPLEANOS`).
-- [ ] Poner la carta (`CARTA`) y redesplegar (`git push` a `master`).
+- [x] Poner la carta (`CARTA`) y redesplegar (`git push` a `master`).
 - [ ] Probar la **cápsula de cumpleaños** con `?fecha=2026-09-16`: el slot 13
       muestra el botón que redirige (y sin ese parámetro, se ve con candado).
 - [ ] Probar la **pantalla final** con `?fecha=2026-12-15` tras armar CONTIGO

@@ -27,19 +27,15 @@ Despliega la carpeta `dist/` en Netlify, Vercel o GitHub Pages (todo gratis).
 `vite.config.js` usa `base: './'` para que funcione con rutas relativas en
 cualquiera de las tres.
 
-## Qué falta por rellenar (contenido)
+## Contenido
 
-Solo una cosa, marcada con `TODO`:
-
-- **[src/data/final.js](src/data/final.js)** — `CARTA`, la carta final. Se ve
-  desde el 15 de diciembre.
-
-Todo lo demás ya está escrito:
+Todo el contenido está escrito. Dónde vive cada cosa:
 
 - **[src/data/casillas.js](src/data/casillas.js)** — los 30 códigos y su
   contenido (8 versículos con cita, 11 retos, el recuerdo, la nota, las 7
   estrellas y el cierre).
-- **[src/data/final.js](src/data/final.js)** — el menú de plan y `MI_WHATSAPP`.
+- **[src/data/final.js](src/data/final.js)** — la carta final (`CARTA`), el
+  menú de plan y `MI_WHATSAPP`.
 - **[src/data/cumpleanos.js](src/data/cumpleanos.js)** — el mensaje del árbol
   de corazones (tubito 13).
 - **[src/data/segundaweb.js](src/data/segundaweb.js)** — la segunda web: carta,
