@@ -15,7 +15,13 @@ function piezasEnOrden(abiertos) {
     }))
 }
 
-export default function Rompecabezas({ abiertos, palabraResuelta, onResolver, onVolver }) {
+export default function Rompecabezas({
+  abiertos,
+  palabraResuelta,
+  onResolver,
+  onAbrirSobre,
+  onVolver,
+}) {
   const [valor, setValor] = useState('')
   const [mensaje, setMensaje] = useState(null)
   const piezas = piezasEnOrden(abiertos)
@@ -42,8 +48,6 @@ export default function Rompecabezas({ abiertos, palabraResuelta, onResolver, on
     })
   }
 
-  const yaResueltaSinFecha = palabraResuelta && !finalDisponible()
-
   return (
     <div className="rompecabezas centro">
       <p className="eyebrow">El rompecabezas</p>
@@ -60,7 +64,15 @@ export default function Rompecabezas({ abiertos, palabraResuelta, onResolver, on
         ))}
       </div>
 
-      {yaResueltaSinFecha ? (
+      {palabraResuelta && finalDisponible() ? (
+        // Ya resuelta y ya llegó la fecha: no volver a pedir la palabra.
+        <>
+          <p className="mensaje exito">Ya la resolviste. El sobre está abierto.</p>
+          <button className="boton principal" onClick={onAbrirSobre}>
+            Abrir el sobre ✦
+          </button>
+        </>
+      ) : palabraResuelta ? (
         <p className="mensaje exito">
           Ya la resolviste. El sobre te espera el {fechaFinalLegible()}.
         </p>
@@ -81,7 +93,7 @@ export default function Rompecabezas({ abiertos, palabraResuelta, onResolver, on
         </form>
       )}
 
-      {mensaje && !yaResueltaSinFecha && (
+      {mensaje && !palabraResuelta && (
         <p className={`mensaje ${mensaje.tono}`} role="status">
           {mensaje.texto}
         </p>

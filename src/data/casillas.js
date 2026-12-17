@@ -6,17 +6,12 @@
 //
 // Los versículos ('verse') pueden llevar `cita` con la referencia bíblica
 // (ej. "ECLESIASTÉS 3:1"). Se muestra bajo el texto en el sobre.
-//
-// Los textos marcados con «TODO» son marcadores de posición: reemplázalos por
-// el contenido definitivo (ver sección 4 del documento). La estructura ya
-// funciona con estos placeholders; nada se rompe si los dejas por ahora.
 
 export const PALABRA_SECRETA = "CONTIGO";
 
-// Redirección del tubito de cumpleaños (slot 13). Cuando la segunda web exista,
-// pon aquí su URL. Antes del 16 de septiembre ni siquiera se usa.
-// Segunda web (cumpleaños): es otra página del mismo deploy (cumple.html).
-// El tubito 13 redirige aquí desde el 16 de septiembre.
+// Segunda web (cumpleaños): otra página del mismo deploy (cumple.html).
+// El tubito 13 abre el árbol de corazones y, desde el 16 de septiembre, su
+// botón «Abrir tu regalo» lleva aquí.
 export const URL_CUMPLEANOS = "cumple.html";
 
 export const casillas = [
@@ -86,7 +81,7 @@ export const casillas = [
     code: "T5NQ3K",
     type: "memory",
     title: "Un recuerdo",
-    body: "Entiendo el porqué necesitamos este espacio, confio en que todo saldra bien.",
+    body: "Entiendo por qué necesitamos este espacio, confío en que todo saldrá bien.",
   },
   {
     id: 10,
@@ -109,7 +104,7 @@ export const casillas = [
     type: "verse",
     title: "Versículo",
     body: "El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece;",
-    cita: "1 Corintios 13:4 ",
+    cita: "1 CORINTIOS 13:4",
   },
   {
     id: 13,
@@ -131,7 +126,7 @@ export const casillas = [
     code: "N2WM7T",
     type: "note",
     title: "Una nota",
-    body: "Solo quiero que el tiempo pase rapido para volver a verte <3",
+    body: "Solo quiero que el tiempo pase rápido para volver a verte <3",
   },
   {
     id: 16,
@@ -139,7 +134,7 @@ export const casillas = [
     type: "verse",
     title: "Versículo",
     body: "Te alabaré; porque formidables, maravillosas son tus obras; Estoy maravillado, Y mi alma lo sabe muy bien.",
-    cita: "Salmos 139:14",
+    cita: "SALMOS 139:14",
   },
   {
     id: 17,
@@ -169,7 +164,7 @@ export const casillas = [
     type: "verse",
     title: "Versículo",
     body: "Dios está en medio de ella; no será conmovida. Dios la ayudará al clarear la mañana.",
-    cita: "Salmos 46:5",
+    cita: "SALMOS 46:5",
   },
   {
     id: 21,
@@ -199,7 +194,7 @@ export const casillas = [
     type: "verse",
     title: "Versículo",
     body: "Las muchas aguas no podrán apagar el amor, Ni lo ahogarán los ríos. Si diese el hombre todos los bienes de su casa por este amor, De cierto lo menospreciarían.",
-    cita: "Cantares 8:7",
+    cita: "CANTARES 8:7",
   },
   {
     id: 25,
@@ -229,7 +224,7 @@ export const casillas = [
     type: "verse",
     title: "Versículo",
     body: "Y sobre todas estas cosas vestíos de amor, que es el vínculo perfecto.",
-    cita: "Colosenses 3:14",
+    cita: "COLOSENSES 3:14",
   },
   {
     id: 29,
@@ -243,7 +238,7 @@ export const casillas = [
     code: "Z5PM2Q",
     type: "final",
     title: "Cierre",
-    body: "Ya juntaste todos los chocolates. Si armaste la palabra, ella te está esperando con una sorpresa",
+    body: "Ya juntaste todos los chocolates. Si armaste la palabra, ella te está esperando con una sorpresa.",
   },
 ];
 

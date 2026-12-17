@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SALUDO, MENSAJE_CUMPLE, N_CORAZONES } from "../data/cumpleanos.js";
+import { SALUDO, AVISO_ANTES, MENSAJE_CUMPLE, N_CORAZONES } from "../data/cumpleanos.js";
 import { FECHA_CUMPLEANOS, cumpleDisponible, hoy } from "../lib/fechas.js";
 import { URL_CUMPLEANOS } from "../data/casillas.js";
 import { RAMAS } from "../data/arbol.js";
@@ -274,7 +274,9 @@ export default function Cumpleanos({ onVolver }) {
 
       <div className="mensaje-cumple" ref={msgRef} style={{ opacity: 0 }}>
         <p className="cumple-saludo">{SALUDO}</p>
-        <p className="cumple-texto">{MENSAJE_CUMPLE}</p>
+        <p className="cumple-texto">
+          {disponible ? MENSAJE_CUMPLE : `${AVISO_ANTES} ${MENSAJE_CUMPLE}`}
+        </p>
 
         {disponible ? (
           <div className="cumple-hoy">

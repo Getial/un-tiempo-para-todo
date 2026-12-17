@@ -1,9 +1,9 @@
-// Contenido de la pantalla final. Todo esto es «pendiente por definir» en el
-// documento (sección 4): reemplaza los placeholders cuando tengas los textos.
+// Contenido de la pantalla final (se abre el 15 de diciembre).
+// Solo falta la carta (CARTA): el resto ya está definido.
 
 // Tu número en formato internacional, sin '+' ni espacios (ej. Colombia: 57...).
 // Se usa para el enlace de WhatsApp con la elección del plan (opción 1 del doc).
-export const MI_WHATSAPP = '573000000000' // TODO: tu número real
+export const MI_WHATSAPP = '573227222868'
 
 // La carta. Puedes usar varios párrafos separando con líneas en blanco.
 export const CARTA = `TODO: Aquí va la carta final.

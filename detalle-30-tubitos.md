@@ -4,11 +4,10 @@ Documento de trabajo para construir la web en VS Code.
 
 > **Estado (actualizado):** la web ya está construida en **Vite + React** con el
 > sistema de diseño claymorfista de la sección 9. Los 30 códigos, el
-> rompecabezas CONTIGO, las dos cápsulas de tiempo y el favicon funcionan. El
-> contenido de las 30 casillas (versículos con cita, retos, nota, recuerdo) está
-> escrito. Queda pendiente solo: la **carta final**, el **número de WhatsApp** y
-> la **URL de la segunda web** (ver sección 4). Repo en git (rama `master`),
-> listo para desplegar en Vercel.
+> rompecabezas CONTIGO, las dos cápsulas de tiempo, la segunda web (cumple.html)
+> y el favicon funcionan. El contenido de las 30 casillas, el número de WhatsApp
+> y la segunda web están completos. Queda pendiente solo la **carta final**
+> (ver sección 4). Repo en git (rama `master`), desplegado en Vercel.
 
 ---
 
@@ -39,7 +38,7 @@ pantalla final.
 
 | Fecha                | Qué pasa                                                                                                                        |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **16 de septiembre** | Cumpleaños. El código del slot 13 no abre una casilla normal: redirige a una **segunda web** que solo es visible desde ese día. |
+| **16 de septiembre** | Cumpleaños. El código del slot 13 no abre una casilla normal: abre el árbol de corazones, que desde ese día lleva a la **segunda web** (`cumple.html`). Antes, muestra una cuenta regresiva. |
 | **15 de diciembre**  | Fin del tiempo. La pantalla final (carta + menú de plan) queda bloqueada hasta esa fecha, aunque ella arme CONTIGO antes.       |
 
 Si ella arma CONTIGO antes del 15 de diciembre, la web se lo reconoce
@@ -105,15 +104,13 @@ Ya hecho:
 - [x] Los **11 retos** escritos.
 - [x] La **nota** y el **recuerdo** escritos.
 - [x] Definidas las opciones del **menú de plan** (6, ver sección 7).
+- [x] **Número de WhatsApp** → `src/data/final.js` (`MI_WHATSAPP`).
+- [x] **Segunda web** (cumpleaños) → `cumple.html`, en el mismo deploy
+      (`URL_CUMPLEANOS` en `src/data/casillas.js`).
 
-Falta (nada urgente: se activa en sus fechas, se puede redesplegar antes):
+Falta (**urgente**: la pantalla final ya está abierta desde el 15 dic):
 
-- [ ] Redactar la **carta final** → `src/data/final.js` (`CARTA`). Se ve el 15 dic.
-- [ ] Poner el **número de WhatsApp** → `src/data/final.js` (`MI_WHATSAPP`). Se
-      usa el 15 dic para recibir su elección del plan.
-- [ ] **URL de la segunda web** (cumpleaños) → `src/data/casillas.js`
-      (`URL_CUMPLEANOS`). Se usa el 16 sep; el placeholder no da error mientras
-      tanto. Hay tiempo hasta septiembre.
+- [ ] Redactar la **carta final** → `src/data/final.js` (`CARTA`).
 
 ---
 
@@ -155,6 +152,8 @@ escribir la palabra.
 - Palabra correcta **antes del 15 de dic** → "Lo resolviste. El sobre te espera
   el 15 de diciembre."
 - Palabra correcta **desde el 15 de dic** → pantalla final.
+- Si ya la resolvió antes y vuelve **desde el 15 de dic** → no se le pide otra
+  vez: ve el botón «Abrir el sobre ✦».
 
 ### 5.5 Final (desbloqueada desde el 15 de diciembre)
 
@@ -206,7 +205,7 @@ vería. Opciones, de menos a más trabajo:
 
 1. **La más simple (IMPLEMENTADA):** al elegir, se genera un enlace de WhatsApp
    hacia mi número con el mensaje listo. Ella lo manda cuando quiera. Cero
-   backend. Falta poner `MI_WHATSAPP` en `src/data/final.js`.
+   backend. `MI_WHATSAPP` ya está en `src/data/final.js`.
 2. **Formulario externo** (Formspree, Google Forms embebido): su elección me
    llega por correo. Un poquito más de trabajo, cero servidor propio.
 3. **Supabase:** tabla `elecciones` con la opción y la fecha. Es la opción más
@@ -230,20 +229,27 @@ vería. Opciones, de menos a más trabajo:
 Elegido: **Vite + React**, sin backend. Estructura real del proyecto:
 
 ```
-index.html                 ← fuentes (Fredoka/Nunito/DM Mono) + favicon
-vite.config.js             ← base './', server host para probar en el celular
+index.html                 ← la caja: fuentes (Fredoka/Nunito/DM Mono) + favicon
+cumple.html                ← la segunda web (cumpleaños), mismo deploy
+vite.config.js             ← base './', host para el celular, dos entradas (index + cumple)
 public/
   favicon.svg              ← estrella clay (pestaña, nítida a cualquier tamaño)
   favicon-16/32.png        ← respaldo pequeño (rasterizado del SVG)
   apple-touch-icon.png     ← 180px (iPhone)
   icon-512.png             ← 512px (PWA)
   site.webmanifest
+  video-cumple.mp4         ← el video del cierre de la segunda web
 src/
   main.jsx
   App.jsx                  ← orquesta vistas, entrada de código, progreso
+  cumple-main.jsx          ← arranque de la segunda web
+  SegundaWeb.jsx           ← la segunda web: árbol, carta, razones, video
   styles.css               ← todo el sistema claymorfista (tokens sección 9)
   data/casillas.js         ← los 30 códigos y sus contenidos (+ índice por código)
   data/final.js            ← carta, menú de plan y MI_WHATSAPP
+  data/cumpleanos.js       ← mensaje del árbol de corazones (tubito 13)
+  data/segundaweb.js       ← nombre, carta, razones y video de la segunda web
+  data/arbol.js            ← ramas del árbol (SVG)
   components/Bienvenida.jsx
   components/Tablero.jsx
   components/Casilla.jsx    ← 4 estados + ícono llama (versículo, SVG)
@@ -251,6 +257,7 @@ src/
   components/Sobre.jsx      ← el modal que se "abre" (versículo, reto, etc.)
   components/Rompecabezas.jsx
   components/Final.jsx
+  components/Cumpleanos.jsx ← árbol de corazones animado (tubito 13)
   lib/codigos.js           ← normaliza código y palabra (mayúsculas, sin tildes)
   lib/progreso.js          ← localStorage
   lib/fechas.js            ← lógica del 16 sep y el 15 dic + modo prueba ?fecha=
@@ -262,8 +269,8 @@ Build `npm run build`, output `dist/`. Elegir un subdominio corto y fácil de
 teclear en el celular, porque va a escribir el enlace muchas veces. Netlify o
 GitHub Pages también servirían igual (`base: './'` deja las rutas relativas).
 
-**Segunda web (cumpleaños):** proyecto aparte, con su propia URL. La del slot 13
-solo redirige allá (`URL_CUMPLEANOS`).
+**Segunda web (cumpleaños):** otra página del mismo deploy (`cumple.html`). El
+árbol del slot 13 lleva allá con `URL_CUMPLEANOS`.
 
 ---
 
@@ -412,8 +419,9 @@ tamaño) con respaldos PNG (16/32), `apple-touch-icon` (180) e `icon-512` para
 - [ ] Los 30 papelitos tienen los 30 códigos, sin repetir ni faltar.
 - [ ] La web está en línea en Vercel y funcionando (probar los 30 códigos uno por
       uno).
-- [ ] Poner la carta (`CARTA`), el WhatsApp (`MI_WHATSAPP`) y la URL de la segunda
-      web (`URL_CUMPLEANOS`) antes de sus fechas, y redesplegar (`git push`).
+- [x] Poner el WhatsApp (`MI_WHATSAPP`) y la URL de la segunda web
+      (`URL_CUMPLEANOS`).
+- [ ] Poner la carta (`CARTA`) y redesplegar (`git push` a `master`).
 - [ ] Probar la **cápsula de cumpleaños** con `?fecha=2026-09-16`: el slot 13
       muestra el botón que redirige (y sin ese parámetro, se ve con candado).
 - [ ] Probar la **pantalla final** con `?fecha=2026-12-15` tras armar CONTIGO

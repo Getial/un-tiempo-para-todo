@@ -151,6 +151,7 @@ export default function App() {
           abiertos={abiertos}
           palabraResuelta={estado.palabraResuelta}
           onResolver={resolverPalabra}
+          onAbrirSobre={() => setVista('final')}
           onVolver={() => setVista('tablero')}
         />
       )}

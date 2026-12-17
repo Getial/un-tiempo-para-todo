@@ -29,29 +29,42 @@ cualquiera de las tres.
 
 ## Qué falta por rellenar (contenido)
 
-Todo lo marcado con `TODO` en el código:
+Solo una cosa, marcada con `TODO`:
 
-- **[src/data/casillas.js](src/data/casillas.js)** — los 8 versículos, los 11
-  retos, el recuerdo y la nota. También `URL_CUMPLEANOS` (la segunda web) para
-  el tubito 13.
-- **[src/data/final.js](src/data/final.js)** — la carta final, las opciones del
-  menú de plan y `MI_WHATSAPP` (tu número, para recibir su elección).
+- **[src/data/final.js](src/data/final.js)** — `CARTA`, la carta final. Se ve
+  desde el 15 de diciembre.
 
-Los 30 códigos ya están cargados tal cual el documento; no hay que tocarlos.
+Todo lo demás ya está escrito:
+
+- **[src/data/casillas.js](src/data/casillas.js)** — los 30 códigos y su
+  contenido (8 versículos con cita, 11 retos, el recuerdo, la nota, las 7
+  estrellas y el cierre).
+- **[src/data/final.js](src/data/final.js)** — el menú de plan y `MI_WHATSAPP`.
+- **[src/data/cumpleanos.js](src/data/cumpleanos.js)** — el mensaje del árbol
+  de corazones (tubito 13).
+- **[src/data/segundaweb.js](src/data/segundaweb.js)** — la segunda web: carta,
+  razones y video.
 
 ## Las dos fechas
 
 En [src/lib/fechas.js](src/lib/fechas.js):
 
-- **16 de septiembre** — el tubito 13 muestra el botón que redirige a la segunda
-  web (antes de esa fecha solo dice "vuelve el 16 de septiembre").
+- **16 de septiembre** — el tubito 13 abre el árbol de corazones. Antes de esa
+  fecha muestra una cuenta regresiva; desde ese día, el botón «Abrir tu regalo»
+  que lleva a la segunda web.
 - **15 de diciembre** — la pantalla final se desbloquea. Si ella arma CONTIGO
   antes, la web se lo reconoce y le dice que el sobre la espera ese día.
 
 El año está en la constante `ANIO` (hoy `2026`). Se comparan contra la hora
 local del dispositivo, a propósito: es un ritual, no una cerradura.
 
+Para probarlas sin tocar el reloj, añade `?fecha=AAAA-MM-DD` a la URL (por
+ejemplo `?fecha=2026-09-16` o `?fecha=2026-12-15`).
+
 ## Segunda web (cumpleaños)
 
-Es un proyecto aparte con su propia URL. Aquí solo se redirige desde el tubito
-13; pon esa URL en `URL_CUMPLEANOS`.
+Es otra página del mismo deploy: [cumple.html](cumple.html), con el componente
+[src/SegundaWeb.jsx](src/SegundaWeb.jsx) y el contenido en
+[src/data/segundaweb.js](src/data/segundaweb.js). `vite.config.js` la construye
+junto a `index.html`, y `URL_CUMPLEANOS` (en `src/data/casillas.js`) apunta a
+ella.
